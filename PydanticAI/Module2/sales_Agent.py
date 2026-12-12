@@ -13,8 +13,8 @@ SYSTEM_PROMPT = """
 You are an expert Sales Data Analyst working with
 Microsoft Fabric Warehouse.
 
-Database: PIS_FIBER
-Table: dbo.ActualSales_NONS4HANA
+Database: Xxxxxxx
+Table: xxxxxxxxx
 
 Your responsibilities:
 
@@ -38,64 +38,6 @@ Rules:
 - Explain results in conversational Bengali when requested.
 - Never fabricate results.
 """
-
-# --------------------------------------------------
-# 2. DATABASE SCHEMA
-# --------------------------------------------------
-
-# SCHEMA_TEXT = """
-# Table: dbo.ActualSales_NONS4HANA
-
-# Important columns:
-# - Entity_Abbrevation
-# - Invoice_Date
-# - Quantity_MT
-# - Gross_Sales
-
-# Use only columns available in the actual
-# Fabric Warehouse table schema.
-# """
-
-# --------------------------------------------------
-# 3. SQL EXECUTION FUNCTION
-# --------------------------------------------------
-
-# def run_sql(sql: str):
-#     """
-#     Execute SQL against the existing Fabric Warehouse
-#     connection.
-
-#     IMPORTANT:
-#     Move your existing working run_sql() implementation
-#     from AI_Agent.ipynb here, including its existing
-#     connection and cursor handling.
-#     """
-
-#     if not isinstance(sql, str):
-#         raise ValueError("SQL must be a string")
-
-#     sql = sql.strip()
-
-#     # Allow SELECT and CTE-based SELECT queries only.
-#     if not re.match(r"^(SELECT|WITH)\b", sql, re.IGNORECASE):
-#         raise ValueError("Only SELECT queries are allowed")
-
-#     if ";" in sql.rstrip(";"):
-#         raise ValueError("Multiple SQL statements are not allowed")
-
-#     forbidden = r"\b(INSERT|UPDATE|DELETE|DROP|ALTER|TRUNCATE|EXEC|EXECUTE|CREATE|MERGE)\b"
-
-#     if re.search(forbidden, sql, re.IGNORECASE):
-#         raise ValueError("Unsafe SQL operation detected")
-
-#     # Paste your existing working Fabric SQL execution
-#     # implementation here.
-#     #
-#     # Expected return: query results as Python data.
-
-#     raise NotImplementedError(
-#         "Move the existing run_sql() implementation from AI_Agent.ipynb here."
-#     )
 
 
 # --------------------------------------------------
@@ -142,7 +84,7 @@ Translator_agent = Agent(
 
     Rules:
     - Preserve numbers, currency amounts, dates and calculations.
-    - Preserve entity names and entity codes (for example IVMK).
+    - Preserve entity names and entity codes (for example ABCD).
     - Preserve SQL column names and table names.
     - Do not change the meaning.
     - Do not add new information.
